@@ -1,0 +1,27 @@
+[
+    {
+        "id": "cnig",
+        "name": "CNIG Accessibilité",
+        "presets": {
+            "include": ["*"]
+        }
+    },
+    {
+        "id": "public_transports",
+        "name": "Transports en commun",
+        "presets": {
+            "include": [
+                "Quay",
+                "Quay/*",
+                "PointOfInterest/StopPlace",
+                "PointOfInterest/StopPlace/*",
+                "Entrance/StopPlace",
+                "Amenity/*",
+                "SitePathLink/Quay"
+            ],
+            "exclude": [
+                "Amenity/PostBox"
+            ]
+        }
+    }
+]
