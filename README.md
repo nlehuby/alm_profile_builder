@@ -83,3 +83,6 @@ Process the example file and generate output in current directory:
 ```
 python main.py ../yukaidi-tagging-schema/dist/presets.json ./example_profiles.json -o .
 ```
+
+This will write one presets file per profile in the current directory
+
