@@ -30,8 +30,14 @@ objects with attributes:
    attributes:
   - `include`: array of presets to keep. Use a wildcard (`*`) to include all
     children
-  - `exclude`: array of presets to discard. Use a wildcard (`*` to exclude all
+  - `exclude`: array of presets to discard. Use a wildcard (`*`) to exclude all
     children.
+- `fields`: optionaly override fields / moreFields per presets. This is an
+  object with keys are presets names to override. Use a wildcard (`*`) to
+  override for all children.
+  - `required`: list of fields that should show up in forms. If the field
+    exists for this preset it will be moved in `fields` ; else it will be
+    moved in `moreFields`.
 
 Exemples:
 
@@ -47,24 +53,35 @@ A profile including all presets
 }
 ```
 
-A profile with only `SitePathLink` and children, but without `SitePathLink/Quay`:
+A profile with only `SitePathLink` and children, but without `SitePathLink/Quay`.
+Only some fields are required :
 
 ```json
 {
   "id": "test-profile",
   "name": "My test profile",
   "presets": {
-    "inlcude": [
+    "include": [
       "SitePathLink",
       "SitePathLink/*"
     ],
     "exclude": [
       "SitePathLink/Quay"
     ],
+  },
+  "fields": {
+    "SitePathLink/*": {
+      "required": [
+        "Width",
+        "Incline",
+        "Slope"
+      ]
+    }
   }
+}
 ```
 
-See [profile.json](./example_profiles.json)
+See [example_profiles.json](./example_profiles.json)
 
 
 Usage
