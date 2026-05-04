@@ -64,15 +64,12 @@ def override_fields(preset_name, fields, more_fields, profile_fields):
     fields_override = get_fields_override(preset_name, profile_fields)
     if fields_override is None:
         return fields, more_fields
-    new_fields = []
-    new_more_fields = []
-    if fields_override:
-        all_fields = fields + more_fields
-        for field in all_fields:
-            if field in fields_override.get('required', {}):
-                new_fields.append(field)
-            else:
-                new_more_fields.append(field)
+    all_fields = fields + more_fields
+    required_fields = fields_override.get('required', [])
+    # put all required in 'fields'
+    new_fields = [f for f in required_fields if f in all_fields]
+    # and all others in 'moreFields'
+    new_more_fields = [f for f in all_fields if f not in new_fields]
     return new_fields, new_more_fields
 
 
