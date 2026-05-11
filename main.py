@@ -98,7 +98,8 @@ def build_profile(profile, presets):
     return new_presets
 
 
-def build(presets_file, profiles_file, output_dir=None, base_url=''):
+def build(presets_file, profiles_file, output_dir=None, base_url='', indent=True):
+    numspaces = 2 if indent else None
     if output_dir is None:
         output_dir = os.getcwd()
     output_dir = os.path.abspath(output_dir)
@@ -111,13 +112,13 @@ def build(presets_file, profiles_file, output_dir=None, base_url=''):
         new_preset = build_profile(profile, presets)
         output_filename = os.path.join(output_dir, '%s.json' % profile['id'])
         with open(output_filename, 'w') as f:
-            json.dump(new_preset, f, indent=2)
+            json.dump(new_preset, f, indent=numspaces)
         profile['url'] = base_url + '%s.json' % profile['id']
         print(f"Profile '{profile['name']}' written to '{output_filename}'")
     # copy profiles to output_dir
     index_file_name = os.path.join(output_dir, 'profiles.json')
     with open(index_file_name, 'w') as f:
-        json.dump(profiles, f, indent=2)
+        json.dump(profiles, f, indent=numspaces)
         print(f"Profiles index written to '{index_file_name}'")
 
 
@@ -126,9 +127,10 @@ def main():
     parser.add_argument("presets_file", help="Path to the presets file")
     parser.add_argument("profiles_file", help="Path to the profiles file")
     parser.add_argument("-o", "--output_dir", help="Output directory")
-    parser.add_argument("-u", "--base_url", help="Base url serving profiles files")
+    parser.add_argument("-u", "--base_url", default='', help="Base url serving profiles files")
+    parser.add_argument("--indent", default=True, action=argparse.BooleanOptionalAction)
     args = parser.parse_args()
-    build(args.presets_file, args.profiles_file, args.output_dir, args.base_url)
+    build(args.presets_file, args.profiles_file, args.output_dir, args.base_url, args.indent)
 
 
 if __name__ == '__main__':
